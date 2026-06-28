@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Wisdom Cinema</title>
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#141414;
+color:#eee;
+font-family:Georgia,serif;
+}
+
+header{
+min-height:700px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:
+linear-gradient(#0009,#111),
+url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=80")
+center/cover;
+border-bottom:10px solid #700;
+}
+
+.logo{
+font-family:Impact,Arial Black,sans-serif;
+font-size:130px;
+letter-spacing:20px;
+text-shadow:8px 8px #000;
+}
+
+.logo span{
+display:block;
+font-size:45px;
+letter-spacing:35px;
+color:#aaa;
+}
+
+.subtitle{
+font-size:40px;
+}
+
+.container{
+padding:80px;
+}
+
+.title{
+font-family:Impact;
+font-size:70px;
+text-align:center;
+}
+
+.movies{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+gap:40px;
+}
+
+.card{
+background:#222;
+padding:35px;
+border-left:10px solid #700;
+box-shadow:10px 10px #000;
+}
+
+.card h2{
+font-size:40px;
+}
+
+.time{
+font-size:25px;
+color:#aaa;
+}
+
+.price{
+font-size:38px;
+color:#d0aa35;
+}
+
+button{
+width:100%;
+padding:22px;
+font-size:25px;
+background:#333;
+color:white;
+border:3px solid #777;
+cursor:pointer;
+}
+
+button:hover{
+background:#700;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#000c;
+align-items:center;
+justify-content:center;
+}
+
+.box{
+background:#222;
+padding:45px;
+width:650px;
+max-height:90vh;
+overflow:auto;
+text-align:center;
+border:4px solid #777;
+}
+
+select,input{
+width:90%;
+padding:18px;
+font-size:22px;
+background:#111;
+color:white;
+margin:15px;
+}
+
+
+/* зал */
+.screen{
+margin:20px auto;
+width:70%;
+height:35px;
+background:#aaa;
+color:#111;
+padding:5px;
+font-weight:bold;
+border-radius:50%;
+}
+
+.hall{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+}
+
+.row{
+display:flex;
+gap:8px;
+justify-content:center;
+}
+
+.row:nth-child(1),
+.row:nth-child(2){
+transform:scale(.85);
+}
+
+.row:nth-child(6),
+.row:nth-child(7){
+transform:scale(1.05);
+}
+
+.seat{
+width:45px;
+height:35px;
+background:#444;
+border:1px solid #aaa;
+cursor:pointer;
+font-size:14px;
+}
+
+.seat:hover{
+background:#700;
+}
+
+.seat.active{
+background:#c9a227;
+color:#000;
+}
+
+.cardnum{
+font-size:32px;
+color:#d0aa35;
+margin:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">WISDOM<span>CINEMA</span></div>
+<div class="subtitle">Московский кинотеатр • стиль 90-х</div>
+</header>
+
+
+<div class="container">
+
+<h1 class="title">Афиша</h1>
+
+<div class="movies">
+
+<div class="card">
+<h2>Аватар: Путь воды</h2>
+<p class="time">10:30 • 14:00 • 18:30 • 22:00</p>
+<p class="price">2000 ₽</p>
+<button onclick="openBook(2000)">Забронировать</button>
+</div>
+
+<div class="card">
+<h2>Дюна: Часть вторая</h2>
+<p class="time">12:00 • 15:30 • 19:00 • 23:15</p>
+<p class="price">2200 ₽</p>
+<button onclick="openBook(2200)">Забронировать</button>
+</div>
+
+<div class="card">
+<h2>Оппенгеймер</h2>
+<p class="time">11:00 • 13:00 • 17:45 • 21:30</p>
+<p class="price">1900 ₽</p>
+<button onclick="openBook(1900)">Забронировать</button>
+</div>
+
+<div class="card">
+<h2>Гарри Поттер</h2>
+<p class="time">09:30 • 16:00 • 20:30</p>
+<p class="price">2400 ₽</p>
+<button onclick="openBook()">Забронировать</button>
+</div>
+
+<div class="card">
+<h2>Титаник</h2>
+<p class="time">12:30 • 17:00 • 22:30</p>
+<p class="price">1900 ₽</p>
+<button onclick="openBook()">Забронировать</button>
+</div>
+
+<div class="card">
+<h2>Матрица</h2>
+<p class="time">14:30 • 19:30 • 00:00</p>
+<p class="price">1800 ₽</p>
+<button onclick="openBook()">Забронировать</button>
+</div>
+
+</div>
+</div>
+
+
+<div class="modal" id="modal">
+<div class="box">
+
+<div id="s1">
+<h2>Выберите время</h2>
+<select>
+<option>10:30</option>
+<option>14:00</option>
+<option>18:30</option>
+<option>22:00</option>
+</select>
+<button onclick="seatStep()">Далее</button>
+</div>
+
+
+<div id="s2" style="display:none">
+<h2>Выберите место</h2>
+<div class="screen">ЭКРАН</div>
+
+<div class="hall">
+<script>
+for(let r=1;r<=7;r++){
+document.write('<div class="row">');
+for(let c=1;c<=10;c++){
+document.write('<div class="seat" onclick="pick(this)">'+r+'-'+c+'</div>');
+}
+document.write('</div>');
+}
+</script>
+</div>
+
+<br>
+<button onclick="emailStep()">Далее</button>
+</div>
+
+
+<div id="s3" style="display:none">
+<h2>Email для билета</h2>
+<p style="color:#aaa;font-size:20px">После ввода почты электронный билет будет автоматически отправлен на указанный адрес.</p>
+<input id="emailInput" placeholder="mail@example.com">
+<button onclick="payStep()">Оплата</button>
+</div>
+
+
+<div id="s4" style="display:none">
+<h2>Оплата</h2>
+<p style="color:#ccc;font-size:20px">После успешной оплаты бот автоматически отправит билеты на вашу почту.</p>
+<div class="cardnum">2204 3212 7342 5892</div><h3 id="totalPrice" style="color:#d0aa35;font-size:28px"></h3>
+<button onclick="closeBox()">Готово</button>
+</div>
+
+</div>
+</div>
+
+
+<script>
+let ticketPrice = 0;
+
+function openBook(price){
+ticketPrice = price;
+modal.style.display="flex";
+s1.style.display="block";
+s2.style.display="none";
+s3.style.display="none";
+s4.style.display="none";
+}
+
+function seatStep(){
+s1.style.display="none";
+s2.style.display="block";
+}
+
+function pick(x){
+document.querySelectorAll(".seat").forEach(a=>a.classList.remove("active"));
+x.classList.add("active");
+}
+
+function emailStep(){
+s2.style.display="none";
+s3.style.display="block";
+}
+
+function payStep(){
+let email = document.getElementById("emailInput").value;
+
+if(!email.endsWith("@gmail.com")){
+alert("Введите корректный Gmail адрес (например example@gmail.com)");
+return;
+}
+
+s3.style.display="none";
+document.getElementById("totalPrice").innerHTML = "Сумма оплаты: " + ticketPrice + " ₽";
+s4.style.display="block";
+}
+
+function closeBox(){
+modal.style.display="none";
+}
+</script>
+
+</body>
+</html>
